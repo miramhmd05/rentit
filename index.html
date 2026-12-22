@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RENTiT | Rent. Use. Return.</title>
+<meta name="description" content="RENTiT rents laptops, cameras and microphones in Amman, Jordan, with delivery and collection. Pay only for the days you need.">
+<style>
+:root{--navy:#07102B;--blue:#2563EB;--sky:#8FD3FF;--mist:#F3F6FC;--ink:#0B1533;--line:#D5DCEC}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px}
+a{color:var(--blue)}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:10px 14px;z-index:99}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:3px solid #F5B301;outline-offset:2px}
+header{position:sticky;top:0;background:var(--navy);z-index:20;border-bottom:1px solid #16224a}
+.nav{max-width:1100px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:.02em}
+.brand img{width:38px;height:38px;border-radius:50%}
+nav{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:.95rem}
+nav a:hover{background:#16224a}
+.cartbtn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-size:.95rem;cursor:pointer;font-weight:600}
+.cartbtn:hover{background:#1d4fd0}
+.hero{background:var(--navy);color:#fff;padding:84px 20px 92px}
+.wrap{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.05;margin:0 0 16px;color:var(--sky)}
+.hero p{font-size:1.2rem;max-width:560px;margin:0 0 26px;color:#DCE6FF}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:13px 26px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1d4fd0}
+.btn.ghost{background:transparent;border:2px solid var(--sky);color:var(--sky);margin-left:8px}
+section{padding:64px 20px}
+section.alt{background:var(--mist)}
+h2{font-size:2rem;margin:0 0 8px;color:var(--navy)}
+.lead{max-width:680px;color:#34406a;margin:0 0 28px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.1rem;color:var(--navy)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.prod{display:flex;flex-direction:column}
+.prod img{width:100%;aspect-ratio:230/188;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:12px}
+.prod h3{margin:0}
+.prod p{margin:6px 0;color:#34406a;font-size:.95rem}
+.price{font-weight:800;color:var(--navy)}
+.row{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:10px}
+.row input{width:70px;padding:9px;border:1px solid #9aa6c7;border-radius:8px;font:inherit}
+.row .btn{padding:10px 18px;font-size:.95rem}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:10px}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.uses .card{border-top:4px solid var(--blue)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{background:var(--navy);color:#C6D3F5;padding:30px 20px;text-align:center;font-size:.9rem}
+footer strong{color:#fff}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(7,16,43,.6)}
+.dlg{padding:24px}
+.dlg h2{font-size:1.5rem}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.line button{background:none;border:1px solid #c33;color:#c33;border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.tot{font-weight:800;font-size:1.15rem;padding:12px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=tel],input[type=date]{width:100%;padding:11px;border:1px solid #9aa6c7;border-radius:8px;font:inherit}
+.demo{background:#FFF7DB;border:1px solid #F0D98A;border-radius:10px;padding:10px 14px;font-size:.9rem;margin-top:14px}
+.msg{background:#E7F5EC;border:1px solid #9AD3AE;border-radius:10px;padding:12px 14px;margin-top:12px}
+.close{float:right;background:none;border:0;font-size:1.6rem;cursor:pointer;line-height:1}
+@media(max-width:640px){nav{margin-left:0}.hero{padding:56px 20px 64px}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="nav">
+    <a class="brand" href="#home"><img src="images/logo.jpg" alt="">RENTiT</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+      <button class="cartbtn" id="openCart" type="button">Cart (<span id="count">0</span>)</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="wrap">
+    <h1>Rent. Use. Return.</h1>
+    <p>Tech when you need it: laptops, cameras and microphones delivered in Amman, Jordan. Pay only for the days you use.</p>
+    <a class="btn" href="#services">Rent equipment</a><a class="btn ghost" href="#how">How it works</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About RENTiT</h2>
+    <p class="lead">Many people need good technology for a short time, not forever. RENTiT lets students, creators, freelancers and photographers pay only for the days they use it.</p>
+    <div class="facts">
+      <div class="card"><h3>Affordable</h3>Clear daily prices from 7 JOD a day.</div>
+      <div class="card"><h3>Reliable</h3>Equipment owned, tested and checked by RENTiT.</div>
+      <div class="card"><h3>Simple</h3>Choose the days, add to cart and order in a few steps.</div>
+      <div class="card"><h3>Delivered</h3>Delivery and collection in Amman for a flat 3 JOD.</div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="services">
+  <div class="wrap">
+    <h2>Equipment for rent</h2>
+    <p class="lead">Choose a category, set the number of days and add the item to your cart.</p>
+    <div class="filters" role="group" aria-label="Filter equipment">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="laptop" aria-pressed="false">Laptops</button>
+      <button type="button" data-f="camera" aria-pressed="false">Cameras</button>
+      <button type="button" data-f="mic" aria-pressed="false">Microphones</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Rent</strong><br>Pick your equipment and the number of days, then place your order.</li>
+      <li><strong>Use</strong><br>We deliver it to you in Amman with its accessories, ready to use.</li>
+      <li><strong>Return</strong><br>We collect it when the rental ends and check it for the next customer.</li>
+    </ol>
+    <h2 style="margin-top:36px">Rental terms</h2>
+    <div class="card">
+      <ul>
+        <li>Prices are per item per day. Delivery and collection cost a flat 3 JOD per order.</li>
+        <li>Equipment must be returned on the agreed date. Late and damage fees follow the agreed rental terms.</li>
+        <li>Each item is tested before every rental and comes with its charger, cable or accessories.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="portfolio">
+  <div class="wrap">
+    <h2>Portfolio: what people rent it for</h2>
+    <p class="lead">Typical uses of the equipment. These are examples of what the rentals are for, not customer reviews.</p>
+    <div class="uses">
+      <div class="card"><h3>Study and design</h3>The ASUS ROG Strix G16 handles university projects, design software, video editing and gaming.</div>
+      <div class="card"><h3>Events and content</h3>The Canon EOS R50 with its 18-45mm lens captures photos and video for events, reels and portraits.</div>
+      <div class="card"><h3>Podcasts and voice-over</h3>The RØDE PodMic USB and the Audio-Technica AT2020USB-X give clear audio for podcasts, streaming and recordings.</div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Who can rent?</summary><p>Anyone aged 18 or older in Amman. Students, creators, freelancers and photographers are our main customers.</p></details>
+    <details><summary>How much is delivery?</summary><p>A flat 3 JOD per order for delivery and collection.</p></details>
+    <details><summary>Can I rent for more than one day?</summary><p>Yes. Choose the number of days when you add an item to the cart. The total updates automatically.</p></details>
+    <details><summary>Is this website taking real orders?</summary><p>Not yet. This is a demo version: orders and payments are not sent. To rent, call or message us using the contact details below.</p></details>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="contact">
+      <div class="card"><h3>Phone</h3><a href="tel:0777839644">0777839644</a></div>
+      <div class="card"><h3>Instagram</h3><a href="https://www.instagram.com/__rentit" target="_blank" rel="noopener">@__rentit</a></div>
+      <div class="card"><h3>Facebook</h3><a href="https://www.facebook.com/share/1JEUPDa5Xp/" target="_blank" rel="noopener">RENTiT on Facebook</a></div>
+      <div class="card"><h3>Location</h3>Amman, Jordan</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><strong>RENTiT</strong> · Rent. Use. Return. · Amman, Jordan<br>Student project of Mira Qatanani, Al Hussein Technical University. Demo website: orders and payments are not sent.</footer>
+
+<dialog id="cart" aria-labelledby="ct">
+  <div class="dlg">
+    <button class="close" id="closeCart" aria-label="Close cart" type="button">&times;</button>
+    <h2 id="ct">Your cart</h2>
+    <div id="lines"></div>
+    <div class="tot" id="total"></div>
+    <form id="form">
+      <label for="n">Full name</label><input id="n" type="text" required autocomplete="name">
+      <label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel">
+      <label for="a">Delivery address</label><input id="a" type="text" required autocomplete="street-address">
+      <label for="d">Start date</label><input id="d" type="date" required>
+      <p><button class="btn" type="submit">Place order</button></p>
+    </form>
+    <div class="demo">Demo: this order is not sent anywhere and no payment is taken.</div>
+    <div class="msg" id="ok" hidden></div>
+  </div>
+</dialog>
+
+<script>
+const DELIVERY=3;
+const PRODUCTS=[
+ {id:'laptop',cat:'laptop',name:'ASUS ROG Strix G16',desc:'Gaming, design and video editing.',price:18,img:'images/laptop.jpg'},
+ {id:'camera',cat:'camera',name:'Canon EOS R50 + 18-45mm',desc:'Photography and video for events and content.',price:18,img:'images/camera.jpg'},
+ {id:'at2020',cat:'mic',name:'Audio-Technica AT2020USB-X',desc:'USB microphone for voice-over and streaming.',price:7,img:'images/mic-at2020.jpg'},
+ {id:'rode',cat:'mic',name:'RØDE PodMic USB',desc:'Broadcast-style microphone for podcasts.',price:7,img:'images/mic-rode.jpg'}
+];
+let cart=JSON.parse(localStorage.getItem('rentit-cart')||'[]');
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem('rentit-cart',JSON.stringify(cart));$('#count').textContent=cart.length}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(f='all'){
+  $('#grid').innerHTML=PRODUCTS.filter(p=>f==='all'||p.cat===f).map(p=>`
+  <article class="card prod"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
+   <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><p><span class="price">${p.price} JOD</span> per day</p>
+   <div class="row"><label for="d-${p.id}" style="margin:0">Days</label><input id="d-${p.id}" type="number" min="1" max="30" value="1">
+   <button class="btn" type="button" data-add="${p.id}">Add to cart</button></div></article>`).join('');
+}
+function drawCart(){
+  const L=$('#lines');
+  if(!cart.length){L.innerHTML='<p>Your cart is empty.</p>';$('#total').textContent='';$('#form').hidden=true;return}
+  $('#form').hidden=false;
+  let sum=0;
+  L.innerHTML=cart.map((c,i)=>{const p=PRODUCTS.find(x=>x.id===c.id);const t=p.price*c.days;sum+=t;
+    return `<div class="line"><span>${esc(p.name)}, ${c.days} day(s): ${t} JOD</span><button type="button" data-rm="${i}">Remove</button></div>`}).join('')+`<div class="line"><span>Delivery</span><span>${DELIVERY} JOD</span></div>`;
+  $('#total').textContent='Total: '+(sum+DELIVERY)+' JOD';
+}
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');
+  if(f){document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));render(f.dataset.f)}
+  const a=e.target.closest('[data-add]');
+  if(a){const id=a.dataset.add;const days=Math.max(1,Math.min(30,parseInt($('#d-'+id).value)||1));cart.push({id,days});save();a.textContent='Added';setTimeout(()=>a.textContent='Add to cart',900)}
+  const r=e.target.closest('[data-rm]');
+  if(r){cart.splice(+r.dataset.rm,1);save();drawCart()}
+});
+$('#openCart').onclick=()=>{$('#ok').hidden=true;drawCart();$('#cart').showModal()};
+$('#closeCart').onclick=()=>$('#cart').close();
+$('#cart').addEventListener('click',e=>{if(e.target===$('#cart'))$('#cart').close()});
+$('#d').min=new Date().toISOString().slice(0,10);
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  $('#ok').hidden=false;$('#ok').textContent='Thank you, '+$('#n').value+'. This is a demo, so your order was not sent. To rent, call 0777839644.';
+  cart=[];save();drawCart();$('#form').reset();
+});
+render();save();
+</script>
+</body>
+</html>
